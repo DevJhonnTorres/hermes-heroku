@@ -5,5 +5,6 @@ FROM nousresearch/hermes-agent:v0.23.4
 ENV HOME=/tmp/home \
     HERMES_HOME=/tmp/hermes \
     HERMES_WRITE_SAFE_ROOT=/tmp/hermes
-ENTRYPOINT ["/bin/sh", "-c", "mkdir -p \"$HOME\" \"$HERMES_HOME\" \"$XDG_RUNTIME_DIR\" && exec /opt/hermes/.venv/bin/hermes \"$@\"", "hermes"]
+COPY --chmod=0755 bin/entry.sh /app/bin/entry.sh
+ENTRYPOINT ["/app/bin/entry.sh"]
 CMD ["gateway", "run"]
